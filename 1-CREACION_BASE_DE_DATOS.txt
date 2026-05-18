@@ -1,0 +1,17 @@
+# CREACIÓN DE LA BASE DE DATOS
+
+## Creación y selección de la base de datos
+
+use TiendaOnline
+
+## Creación de la colección productos
+
+db.createCollection("productos")
+
+## Creación de la colección pedidos
+
+db.createCollection("pedidos")
+
+## Verificar las colecciones creadas
+
+show collections

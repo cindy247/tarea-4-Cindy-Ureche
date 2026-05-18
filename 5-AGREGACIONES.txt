@@ -1,0 +1,44 @@
+# CONSULTAS DE AGREGACIÓN
+
+## Contar productos
+
+db.productos.countDocuments()
+
+## Promedio de precios
+
+db.productos.aggregate([
+  {
+    $group: {
+      _id: null,
+      promedioPrecio: {
+        $avg: "$precio"
+      }
+    }
+  }
+])
+
+## Suma total de precios
+
+db.productos.aggregate([
+  {
+    $group: {
+      _id: null,
+      sumaPrecios: {
+        $sum: "$precio"
+      }
+    }
+  }
+])
+
+## Cantidad de productos por categoría
+
+db.productos.aggregate([
+  {
+    $group: {
+      _id: "$categoria",
+      totalProductos: {
+        $sum: 1
+      }
+    }
+  }
+])

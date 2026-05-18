@@ -1,0 +1,47 @@
+# CONSULTAS CON FILTROS Y JOIN
+
+## Productos de tecnología
+
+db.productos.find({
+  categoria: "Tecnología"
+})
+
+## Productos con precio mayor a 200000
+
+db.productos.find({
+  precio: { $gt: 200000 }
+})
+
+## Productos con stock menor a 20
+
+db.productos.find({
+  stock: { $lt: 20 }
+})
+
+## Inserción de pedidos
+
+db.pedidos.insertMany([
+  {
+    cliente: "Juan",
+    producto: "Producto 1",
+    cantidad: 2
+  },
+  {
+    cliente: "Maria",
+    producto: "Producto 2",
+    cantidad: 1
+  }
+])
+
+## JOIN con $lookup
+
+db.pedidos.aggregate([
+  {
+    $lookup: {
+      from: "productos",
+      localField: "producto",
+      foreignField: "nombre",
+      as: "detalle_producto"
+    }
+  }
+])

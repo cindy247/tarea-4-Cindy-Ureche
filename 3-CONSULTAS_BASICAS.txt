@@ -1,0 +1,39 @@
+# CONSULTAS BÁSICAS
+
+## Mostrar todos los productos
+
+db.productos.find()
+
+## Mostrar productos organizados
+
+db.productos.find().pretty()
+
+## Insertar un nuevo producto
+
+db.productos.insertOne({
+  nombre: "Audifonos Bluetooth",
+  categoria: "Tecnología",
+  precio: 180000,
+  stock: 25,
+  marca: "Xiaomi",
+  color: "Negro",
+  calificacion: 4.8
+})
+
+## Actualizar un producto
+
+db.productos.updateOne(
+  { nombre: "Producto 1" },
+  {
+    $set: {
+      precio: 999999,
+      stock: 10
+    }
+  }
+)
+
+## Eliminar un producto
+
+db.productos.deleteOne({
+  nombre: "Producto 5"
+})

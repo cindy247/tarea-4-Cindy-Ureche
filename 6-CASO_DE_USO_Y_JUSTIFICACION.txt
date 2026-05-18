@@ -1,0 +1,11 @@
+# CASO DE USO Y JUSTIFICACIÓN
+
+## Caso de uso seleccionado
+
+El caso de uso seleccionado fue un catálogo de productos para una tienda online. Este sistema permite almacenar información relacionada con productos, categorías, precios, marcas, stock y calificaciones de manera flexible y organizada.
+
+## Justificación del uso de MongoDB y bases de datos NoSQL
+
+Se seleccionó MongoDB debido a que las bases de datos NoSQL son ideales para manejar grandes volúmenes de información y datos que pueden variar constantemente. En el caso de una tienda online, cada producto puede tener diferentes características, tamaños, colores o atributos, lo que hace necesario utilizar una estructura flexible basada en documentos.
+
+MongoDB permite almacenar esta información sin necesidad de estructuras rígidas como las bases de datos relacionales tradicionales. Además, ofrece ventajas como escalabilidad, rapidez en las consultas y facilidad para trabajar con grandes cantidades de datos, convirtiéndose en una excelente opción para aplicaciones modernas de comercio electrónico y entornos Big Data.

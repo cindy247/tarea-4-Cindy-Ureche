@@ -1,0 +1,27 @@
+# INSERCIÓN DE PRODUCTOS
+
+## Inserción automática de 100 productos
+
+const categorias = ["Ropa", "Tecnología", "Calzado", "Accesorios"];
+const marcas = ["Nike", "Adidas", "Samsung", "Apple", "Puma", "Xiaomi"];
+const colores = ["Negro", "Blanco", "Azul", "Rojo", "Gris"];
+
+let productos = [];
+
+for (let i = 1; i <= 100; i++) {
+  productos.push({
+    nombre: "Producto " + i,
+    categoria: categorias[Math.floor(Math.random() * categorias.length)],
+    precio: Math.floor(Math.random() * 500000) + 50000,
+    stock: Math.floor(Math.random() * 100),
+    marca: marcas[Math.floor(Math.random() * marcas.length)],
+    color: colores[Math.floor(Math.random() * colores.length)],
+    calificacion: (Math.random() * 5).toFixed(1)
+  });
+}
+
+db.productos.insertMany(productos);
+
+## Verificar cantidad de documentos insertados
+
+db.productos.countDocuments()
